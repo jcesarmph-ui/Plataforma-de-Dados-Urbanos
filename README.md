@@ -1,3 +1,13 @@
+<p align="center">
+  <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
+  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
+  <a href="README.pt-BR.md">
+    <img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/>
+  </a>
+</p>
+
+---
+
 # Smart City Data Platform
 
 <p align="center">
@@ -15,50 +25,49 @@
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/status-em_desenvolvimento-yellow?style=flat-square" alt="Status"/>
-  <img src="https://img.shields.io/badge/dados-simulados-blueviolet?style=flat-square" alt="Dados simulados"/>
-  <img src="https://img.shields.io/badge/hardware_f%C3%ADsico-n%C3%A3o_necess%C3%A1rio-lightgrey?style=flat-square" alt="Sem hardware físico"/>
-  <img src="https://img.shields.io/badge/execu%C3%A7%C3%A3o-local-informational?style=flat-square" alt="Execução local"/>
-  <img src="https://img.shields.io/badge/testes-unittest-brightgreen?style=flat-square" alt="Testes unittest"/>
-  <img src="https://img.shields.io/badge/idioma-pt--BR-green?style=flat-square" alt="Idioma"/>
+  <img src="https://img.shields.io/badge/status-in_development-yellow?style=flat-square" alt="Status"/>
+  <img src="https://img.shields.io/badge/data-simulated-blueviolet?style=flat-square" alt="Simulated data"/>
+  <img src="https://img.shields.io/badge/physical_hardware-not_required-lightgrey?style=flat-square" alt="No physical hardware"/>
+  <img src="https://img.shields.io/badge/execution-local-informational?style=flat-square" alt="Local execution"/>
+  <img src="https://img.shields.io/badge/tests-unittest-brightgreen?style=flat-square" alt="unittest tests"/>
 </p>
 
 <p align="center">
-  Plataforma de dados urbanos para <b>simulação, integração, processamento e análise</b> de informações de
-  cidades inteligentes — de sensores simulados via MQTT até uma API e um dashboard local.
+  Urban data platform for the <b>simulation, integration, processing and analysis</b> of smart city
+  information, from sensors simulated via MQTT to an API and a local dashboard.
 </p>
 
 <p align="center">
-  <a href="#-visão-geral">Visão Geral</a> •
-  <a href="#-mapa-do-projeto">Mapa</a> •
-  <a href="#-fluxo-de-dados">Fluxo de dados</a> •
-  <a href="#-validação-das-leituras">Validação</a> •
-  <a href="#-pipeline-analítico">Pipeline</a> •
-  <a href="#-api-local">API</a> •
-  <a href="#-dashboard-local">Dashboard</a> •
-  <a href="#-roteiro">Roteiro</a>
+  <a href="#-overview">Overview</a> •
+  <a href="#-project-map">Map</a> •
+  <a href="#-data-flow">Data flow</a> •
+  <a href="#-reading-validation">Validation</a> •
+  <a href="#-analytics-pipeline">Pipeline</a> •
+  <a href="#-local-api">API</a> •
+  <a href="#-local-dashboard">Dashboard</a> •
+  <a href="#-roadmap">Roadmap</a>
 </p>
 
 ---
 
-## 📌 Visão Geral
+## 📌 Overview
 
-O projeto é desenvolvido **por etapas**, com **execução local** e **dados simulados**, sem necessidade de
-hardware físico. Três sensores urbanos fictícios publicam leituras de clima, qualidade do ar e mobilidade;
-um consumidor valida e grava essas leituras; um pipeline gera uma cópia analítica em Parquet; e uma API
-FastAPI serve os indicadores para um dashboard web.
+The project is built **in stages**, with **local execution** and **simulated data**, with no physical hardware
+required. Three fictitious urban sensors publish weather, air quality and mobility readings; a consumer validates
+and stores these readings; a pipeline generates an analytical copy in Parquet; and a FastAPI API serves the
+indicators to a web dashboard.
 
-| Sensor | Local | Velocidade simulada | Fluxo simulado |
+| Sensor | Location | Simulated speed | Simulated flow |
 |---|---|---|---|
-| `URB-001` | Centro | 10 a 35 km/h | 50 a 100 veículos/min |
-| `URB-002` | Bairro residencial | 20 a 45 km/h | 5 a 30 veículos/min |
-| `URB-003` | Avenida principal | 35 a 65 km/h | 30 a 80 veículos/min |
+| `URB-001` | Downtown | 10 to 35 km/h | 50 to 100 vehicles/min |
+| `URB-002` | Residential neighborhood | 20 to 45 km/h | 5 to 30 vehicles/min |
+| `URB-003` | Main avenue | 35 to 65 km/h | 30 to 80 vehicles/min |
 
 <details>
-<summary><b>📨 Formato de uma leitura</b> (clique para expandir)</summary>
+<summary><b>📨 Format of a reading</b> (click to expand)</summary>
 
-Cada mensagem publicada no tópico `smartcity/sensores/urbanos` (QoS 1) é um JSON como este
-(valores ilustrativos):
+Each message published to the `smartcity/sensores/urbanos` topic (QoS 1) is a JSON like this one
+(illustrative values):
 
 ```json
 {
@@ -73,378 +82,383 @@ Cada mensagem publicada no tópico `smartcity/sensores/urbanos` (QoS 1) é um JS
 }
 ```
 
-| Campo | Unidade | Faixa gerada pelo simulador |
-|---|---|---|
-| `temperatura_c` | °C | 18 a 35 |
-| `umidade_percentual` | % | 35 a 90 |
-| `pm25_ug_m3` | µg/m³ | 5 a 80 |
-| `velocidade_media_kmh` | km/h | conforme o sensor (tabela acima) |
-| `veiculos_por_minuto` | veículos/min (inteiro) | conforme o sensor (tabela acima) |
+| Field | Meaning | Unit | Range generated by the simulator |
+|---|---|---|---|
+| `temperatura_c` | temperature | °C | 18 to 35 |
+| `umidade_percentual` | relative humidity | % | 35 to 90 |
+| `pm25_ug_m3` | PM2.5 particulate matter | µg/m³ | 5 to 80 |
+| `velocidade_media_kmh` | average speed | km/h | per sensor (table above) |
+| `veiculos_por_minuto` | vehicles per minute | vehicles/min (integer) | per sensor (table above) |
 
 </details>
 
-### 🎯 Objetivos
+### 🎯 Goals
 
-| Objetivo | Situação |
+| Goal | Status |
 |---|---|
-| Simular dados de mobilidade urbana e meio ambiente | ✅ Implementado |
-| Implementar comunicação com MQTT | ✅ Implementado |
-| Armazenar dados analíticos em Parquet | ✅ Implementado |
-| Consultar dados com DuckDB | ✅ Implementado |
-| Explorar streaming de eventos com Apache Kafka | 🕒 Planejado |
-| Integrar bancos SQL e NoSQL | 🕒 Planejado |
-| Processar dados com Apache Spark | 🕒 Planejado |
-| Automatizar pipelines com Apache Airflow | 🕒 Planejado |
-| Desenvolver um dashboard com Google AI Studio | 🕒 Planejado (há um dashboard web local já funcionando) |
+| Simulate urban mobility and environmental data | ✅ Implemented |
+| Implement MQTT communication | ✅ Implemented |
+| Store analytical data in Parquet | ✅ Implemented |
+| Query data with DuckDB | ✅ Implemented |
+| Explore event streaming with Apache Kafka | 🕒 Planned |
+| Integrate SQL and NoSQL databases | 🕒 Planned |
+| Process data with Apache Spark | 🕒 Planned |
+| Automate pipelines with Apache Airflow | 🕒 Planned |
+| Build a dashboard with Google AI Studio | 🕒 Planned (a local web dashboard already works) |
 
-## 🧠 Mapa do projeto
+## 🧠 Project map
 
 ```mermaid
 mindmap
   root((Smart City Data Platform))
-    Simulação
-      Três sensores urbanos
-      Clima e umidade
-      Qualidade do ar
-      Velocidade e fluxo
-    Ingestão
+    Simulation
+      Three urban sensors
+      Weather and humidity
+      Air quality
+      Speed and flow
+    Ingestion
       MQTT
-      Mosquitto em Docker
-      Consumidor Python
-    Qualidade
-      Validação de integridade
-      Horário normalizado em UTC
-      Leituras recusadas
-      Testes unittest
-    Armazenamento
-      Histórico JSONL
-      Cópia analítica Parquet
-    Processamento
-      DuckDB em memória
-      Indicadores por minuto
-      Pipeline único ou periódico
-    Consumo
-      API FastAPI
-      Dashboard web
-      Atualidade dos dados
-    Próximas etapas
+      Mosquitto on Docker
+      Python consumer
+    Quality
+      Integrity validation
+      Time normalized to UTC
+      Rejected readings
+      unittest tests
+    Storage
+      JSONL history
+      Parquet analytical copy
+    Processing
+      In-memory DuckDB
+      Per-minute indicators
+      Single or periodic pipeline
+    Consumption
+      FastAPI API
+      Web dashboard
+      Data freshness
+    Next steps
       Google AI Studio
-      Integração e orquestração
+      Integration and orchestration
 ```
 
-## 🔄 Fluxo de dados
+## 🔄 Data flow
 
 ```mermaid
 flowchart LR
-    subgraph FONTE["Fonte"]
-        S["Simulador<br/>sensor_urbano.py"]
+    subgraph FONTE["Source"]
+        S["Simulator<br/>sensor_urbano.py"]
     end
-    subgraph INGESTAO["Ingestão"]
-        B["Broker MQTT<br/>Mosquitto em Docker"]
-        C["Consumidor<br/>mqtt_consumer.py"]
-        V{"Validação<br/>validacao_dados.py"}
+    subgraph INGESTAO["Ingestion"]
+        B["MQTT broker<br/>Mosquitto on Docker"]
+        C["Consumer<br/>mqtt_consumer.py"]
+        V{"Validation<br/>validacao_dados.py"}
     end
-    subgraph ARMAZEM["Armazenamento"]
-        J[("Histórico JSONL<br/>data/raw")]
+    subgraph ARMAZEM["Storage"]
+        J[("JSONL history<br/>data/raw")]
         P[("Parquet<br/>data/processed")]
     end
-    subgraph PROC["Processamento"]
-        E["Exportação validada<br/>exportar_parquet.py"]
-        I["Indicadores por minuto<br/>DuckDB"]
+    subgraph PROC["Processing"]
+        E["Validated export<br/>exportar_parquet.py"]
+        I["Per-minute indicators<br/>DuckDB"]
     end
-    subgraph CONSUMO["Consumo"]
-        A["API FastAPI<br/>api.py"]
+    subgraph CONSUMO["Consumption"]
+        A["FastAPI API<br/>api.py"]
         D["Dashboard<br/>/dashboard"]
     end
 
     S -->|"JSON, QoS 1"| B --> C --> V
-    V -->|"válida"| J
-    V -->|"inválida"| X["RECUSADA<br/>não gravada"]
+    V -->|"valid"| J
+    V -->|"invalid"| X["REJECTED<br/>not stored"]
     J --> E --> P --> I
     P --> A --> D
 ```
 
 <details>
-<summary><b>🔁 Sequência: do sensor ao arquivo</b></summary>
+<summary><b>🔁 Sequence: from sensor to file</b></summary>
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant S as Simulador
+    participant S as Simulator
     participant M as Mosquitto
-    participant C as Consumidor
-    participant V as Validação
-    participant J as Histórico JSONL
+    participant C as Consumer
+    participant V as Validation
+    participant J as JSONL history
 
-    loop A cada 3 segundos
-        S->>M: publica uma leitura de cada sensor
+    loop Every 3 seconds
+        S->>M: publishes one reading per sensor
     end
-    M->>C: entrega a mensagem do tópico
+    M->>C: delivers the topic message
     C->>V: validar_leitura
-    alt Leitura válida
-        V-->>C: cópia com horário em UTC
-        C->>J: acrescenta uma linha JSON
-    else Leitura inválida
-        V-->>C: erro de validação
-        C->>C: exibe RECUSADA e segue recebendo
+    alt Valid reading
+        V-->>C: copy with time in UTC
+        C->>J: appends one JSON line
+    else Invalid reading
+        V-->>C: validation error
+        C->>C: shows REJECTED and keeps receiving
     end
 ```
 
 </details>
 
 <details>
-<summary><b>🔁 Sequência: do Parquet ao dashboard</b></summary>
+<summary><b>🔁 Sequence: from Parquet to dashboard</b></summary>
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant U as Usuário
+    participant U as User
     participant D as Dashboard
-    participant A as API FastAPI
+    participant A as FastAPI API
     participant K as DuckDB
     participant P as Parquet
 
-    U->>D: Atualizar consulta
-    D->>A: GET /indicadores e GET /atualizacao
-    A->>K: abre banco em memória
-    K->>P: lê a última exportação
-    P-->>K: leituras
-    K-->>A: indicadores por sensor e minuto UTC
+    U->>D: Refresh query
+    D->>A: GET /indicadores and GET /atualizacao
+    A->>K: opens in-memory database
+    K->>P: reads the latest export
+    P-->>K: readings
+    K-->>A: indicators per sensor and UTC minute
     A-->>D: JSON
-    D-->>U: cartões, gráfico e tabela
+    D-->>U: cards, chart and table
 ```
 
 </details>
 
-## 🔒 Validação das leituras
+## 🔒 Reading validation
 
-Antes de salvar, o consumidor verifica cada mensagem. As regras ficam em
-[`src/validacao_dados.py`](src/validacao_dados.py) e são cobertas por
+Before saving, the consumer checks every message. The rules live in
+[`src/validacao_dados.py`](src/validacao_dados.py) and are covered by
 [`tests/test_validacao_dados.py`](tests/test_validacao_dados.py).
 
-| Regra | Campos |
+| Rule | Fields |
 |---|---|
-| Campos obrigatórios presentes | `sensor_id`, `timestamp` e as cinco métricas |
-| Números finitos (sem `NaN`, infinito ou booleano) | todas as métricas |
-| Entre 0 e 100 % | `umidade_percentual` |
-| Não negativos | `pm25_ug_m3`, `velocidade_media_kmh` |
-| Inteiro não negativo | `veiculos_por_minuto` |
-| Data ISO 8601 **com fuso horário** | `timestamp` (normalizado em UTC) |
+| Required fields present | `sensor_id`, `timestamp` and the five metrics |
+| Finite numbers (no `NaN`, infinity or boolean) | all metrics |
+| Between 0 and 100% | `umidade_percentual` |
+| Non-negative | `pm25_ug_m3`, `velocidade_media_kmh` |
+| Non-negative integer | `veiculos_por_minuto` |
+| ISO 8601 date **with time zone** | `timestamp` (normalized to UTC) |
 
-- Leituras inválidas exibem `[RECUSADA]` no terminal e **não são gravadas**; o consumidor segue
-  recebendo mensagens.
-- O histórico já salvo é preservado, sem revisão retroativa nesta etapa.
+- Invalid readings show `[RECUSADA]` (rejected) in the terminal and **are not stored**; the consumer keeps
+  receiving messages.
+- The history already saved is preserved, with no retroactive review at this stage.
 
 > [!IMPORTANT]
-> As regras de integridade **não são** as faixas de cores do dashboard: uma medição fora da faixa
-> "boa" pode ser perfeitamente válida e deve continuar sendo analisada.
+> The integrity rules **are not** the dashboard's color ranges: a measurement outside the "good" range can be
+> perfectly valid and should still be analyzed.
 
-## 📦 Pipeline analítico
+## 📦 Analytics pipeline
 
-A partir das leituras salvas em `data/raw/leituras_urbanas.jsonl`:
+Starting from the readings saved in `data/raw/leituras_urbanas.jsonl`:
 
 ```mermaid
 flowchart TD
-    A[("data/raw/leituras_urbanas.jsonl")] --> B["Etapa 1<br/>Atualizar e validar o Parquet"]
-    B --> C{"Contagem e conteúdo<br/>idênticos à origem?"}
-    C -->|"sim"| D[("data/processed/leituras_urbanas.parquet")]
-    C -->|"não"| F["Falha: pipeline para"]
-    D --> E["Etapa 2<br/>Indicadores por sensor e minuto UTC"]
-    E --> G["Indicadores exibidos no terminal"]
+    A[("data/raw/leituras_urbanas.jsonl")] --> B["Stage 1<br/>Update and validate the Parquet"]
+    B --> C{"Count and content<br/>identical to the source?"}
+    C -->|"yes"| D[("data/processed/leituras_urbanas.parquet")]
+    C -->|"no"| F["Failure: pipeline stops"]
+    D --> E["Stage 2<br/>Indicators per sensor and UTC minute"]
+    E --> G["Indicators shown in the terminal"]
 ```
 
-- Cada execução atualiza a **cópia Parquet completa**; o JSONL original é preservado.
-- Se uma etapa falhar, o fluxo para.
-- Pode rodar uma única vez ou em modo contínuo; ele **não** inicia a coleta MQTT.
+- Each run updates the **full Parquet copy**; the original JSONL is preserved.
+- If a stage fails, the flow stops.
+- It can run once or in continuous mode; it **does not** start the MQTT collection.
 
-### Atualização contínua
+### Continuous update
 
-No modo contínuo, o pipeline executa um ciclo completo, espera o intervalo definido e repete, **sem sobrepor ciclos** (o intervalo
-mínimo aceito é de 3 segundos). Em caso de erro, interrompe e exibe a falha.
+In continuous mode, the pipeline runs a full cycle, waits for the configured interval and repeats, **without
+overlapping cycles** (the minimum accepted interval is 3 seconds). On error, it stops and shows the failure.
 
 > [!NOTE]
-> Há atraso de coleta, processamento e consulta: a atualização é **periódica, não instantânea**.
+> There is collection, processing and query latency: the update is **periodic, not instantaneous**.
 
 <details>
-<summary><b>💡 Parquet e DuckDB neste projeto</b></summary>
+<summary><b>💡 Parquet and DuckDB in this project</b></summary>
 
-- **Parquet** é o formato de armazenamento por colunas usado na cópia analítica.
-- **DuckDB** é o banco analítico executado dentro do Python para ler os arquivos, exportar Parquet e
-  calcular indicadores com SQL.
-- Neste projeto, as tabelas de trabalho do DuckDB ficam **em memória**; os arquivos JSONL e Parquet
-  permanecem no disco.
-- A exportação grava primeiro um arquivo temporário, confere registro a registro (incluindo duplicatas)
-  e só então substitui a exportação anterior.
+- **Parquet** is the columnar storage format used for the analytical copy.
+- **DuckDB** is the analytical database that runs inside Python to read the files, export Parquet and compute
+  indicators with SQL.
+- In this project, DuckDB's working tables stay **in memory**; the JSONL and Parquet files remain on disk.
+- The export first writes a temporary file, checks it record by record (including duplicates) and only then
+  replaces the previous export.
 
 </details>
 
-## 🌐 API local
+## 🌐 Local API
 
-API REST em **FastAPI**, com documentação interativa gerada automaticamente.
+REST API built with **FastAPI**, with automatically generated interactive documentation.
 
-| Método | Rota | Parâmetros | Retorno |
+| Method | Route | Parameters | Returns |
 |---|---|---|---|
-| `GET` | `/` | — | Informações do projeto e link para a documentação |
-| `GET` | `/sensores` | — | Sensores e quantidade de leituras |
-| `GET` | `/indicadores` | `sensor_id` (opcional), `limite` (1 a 1000, padrão 100), `minutos` (opcional, 1 a 1440) | Indicadores por sensor e minuto UTC, mais recentes primeiro |
-| `GET` | `/atualizacao` | `sensor_id` (opcional) | Última leitura exportada, idade e estado da atualidade |
-| `GET` | `/dashboard` | — | Página do dashboard local |
+| `GET` | `/` | — | Project information and a link to the documentation |
+| `GET` | `/sensores` | — | Sensors and number of readings |
+| `GET` | `/indicadores` | `sensor_id` (optional), `limite` (limit, 1 to 1000, default 100), `minutos` (minutes, optional, 1 to 1440) | Indicators per sensor and UTC minute, most recent first |
+| `GET` | `/atualizacao` | `sensor_id` (optional) | Latest exported reading, its age and freshness status |
+| `GET` | `/dashboard` | — | Local dashboard page |
 
-- Horários em **UTC**.
-- As consultas leem a **última exportação Parquet**.
-- Sem o arquivo Parquet, a API responde `503`.
+- Times in **UTC**.
+- Queries read the **latest Parquet export**.
+- Without the Parquet file, the API responds `503`.
 
-## 📊 Dashboard local
+## 📊 Local dashboard
 
-Página web servida pela própria API.
+Web page served by the API itself.
 
-| Recurso | Descrição |
+| Feature | Description |
 |---|---|
-| Filtro por sensor | Todos os sensores ou um ponto específico |
-| Filtro **Período** | Todo o histórico, últimos 15 minutos, última hora ou últimas 24 horas |
-| Cartões de médias | Temperatura, umidade, PM2.5 e velocidade, com cor e rótulo |
-| Gráfico | Temperatura média por minuto e sensor |
-| Tabela | Leituras consolidadas por minuto UTC, até 1.000 grupos mais recentes |
-| **Atualidade dos dados** | Idade da última leitura exportada |
-| **Atualizar consulta** | Consulta novamente a exportação mais recente |
+| Sensor filter | All sensors or a specific point |
+| **Period** filter | Full history, last 15 minutes, last hour or last 24 hours |
+| Average cards | Temperature, humidity, PM2.5 and speed, with color and label |
+| Chart | Average temperature per minute and sensor |
+| Table | Readings consolidated per UTC minute, up to the 1,000 most recent groups |
+| **Data freshness** | Age of the latest exported reading |
+| **Refresh query** | Queries the most recent export again |
 
 <details>
-<summary><b>🔍 Detalhes de cada recurso</b></summary>
+<summary><b>🔍 Details of each feature</b></summary>
 
-**Médias.** Os cartões usam médias ponderadas pela quantidade de leituras de cada grupo — aproximadas,
-pois os grupos já estão arredondados.
+**Averages.** The cards use averages weighted by the number of readings in each group; they are approximate,
+since the groups are already rounded.
 
-**Período.** As janelas são relativas ao horário atual do servidor e aplicadas às leituras **antes** de
-calcular médias e agrupamentos. Dados antigos podem não aparecer nas janelas recentes; selecione todo o
-histórico para consultá-los. Na API, corresponde ao parâmetro `minutos` (1 a 1440) de `/indicadores`.
+**Period.** The windows are relative to the server's current time and are applied to the readings **before**
+computing averages and groupings. Older data may not appear in the recent windows; select the full history to
+see it. In the API, this corresponds to the `minutos` parameter (1 to 1440) of `/indicadores`.
 
-**Atualidade dos dados.** Mostra a última leitura exportada do sensor selecionado (ou a mais recente entre
-todos), independentemente do filtro de período. O horário é exibido em São Paulo, e a idade corresponde ao
-instante da consulta. Na API, corresponde à rota `/atualizacao` (com `sensor_id` opcional).
+**Data freshness.** Shows the latest exported reading of the selected sensor (or the most recent among all),
+regardless of the period filter. The time is displayed in São Paulo time, and the age corresponds to the moment
+of the query. In the API, this corresponds to the `/atualizacao` route (with optional `sensor_id`).
 
-| Estado | Condição |
+| Status | Condition |
 |---|---|
-| Dados recentes | Última leitura com até 60 segundos |
-| Dados sem atualização | Última leitura com mais de 60 segundos |
-| Sem leituras | Aviso específico |
-| Horário futuro | Aviso específico |
+| Recent data | Latest reading up to 60 seconds old |
+| Stale data | Latest reading more than 60 seconds old |
+| No readings | Specific warning |
+| Future timestamp | Specific warning |
 
-Esse indicador mede a atualidade do **Parquet**, não confirma a saúde dos serviços MQTT.
+This indicator measures the freshness of the **Parquet** file; it does not confirm the health of the MQTT
+services.
 
 </details>
 
 > [!TIP]
-> A opção **Atualizar consulta automaticamente a cada 10 segundos** repete as consultas enquanto a página
-> estiver aberta. Ela começa **desligada** e pode ser desmarcada a qualquer momento.
+> The **automatically refresh the query every 10 seconds** option repeats the queries while the page is open.
+> It starts **off** and can be unchecked at any time.
 
-### 🎨 Como interpretar as cores
+### 🎨 How to read the colors
 
-Os cartões exibem **Bom** (verde), **Ameno / atenção** (amarelo) e **Ruim** (vermelho); a seção abaixo
-dos cartões detalha os intervalos. Sem dados, os cartões permanecem neutros.
+The cards show **Good** (green), **Mild / attention** (yellow) and **Poor** (red); the section below the cards
+details the ranges. Without data, the cards stay neutral.
 
-| Indicador | 🟢 Bom | 🟡 Ameno / atenção | 🔴 Ruim |
+| Indicator | 🟢 Good | 🟡 Mild / attention | 🔴 Poor |
 |---|---|---|---|
-| Temperatura (°C) | 18 a 26 | 12 a menos de 18; acima de 26 até 32 | abaixo de 12 ou acima de 32 |
-| Umidade (%) | 40 a 60 | 30 a menos de 40; acima de 60 até 70 | abaixo de 30 ou acima de 70 |
-| PM2.5 (µg/m³) | até 15 | acima de 15 até 35 | acima de 35 |
-| Velocidade / fluidez (km/h) | 30 a 60 | 15 a menos de 30; acima de 60 até 70 | abaixo de 15 ou acima de 70 |
+| Temperature (°C) | 18 to 26 | 12 to under 18; above 26 up to 32 | below 12 or above 32 |
+| Humidity (%) | 40 to 60 | 30 to under 40; above 60 up to 70 | below 30 or above 70 |
+| PM2.5 (µg/m³) | up to 15 | above 15 up to 35 | above 35 |
+| Speed / traffic flow (km/h) | 30 to 60 | 15 to under 30; above 60 up to 70 | below 15 or above 70 |
 
 > [!NOTE]
-> As faixas são **ilustrativas do projeto**, sem equivalência com limites oficiais de saúde ou trânsito.
-> Na velocidade, representam apenas fluidez simulada. Os critérios ficam em
-> [`src/web/index.html`](src/web/index.html), no objeto `criterios`.
+> The ranges are **illustrative for this project**, with no equivalence to official health or traffic limits.
+> For speed, they represent only simulated traffic flow. The criteria are in
+> [`src/web/index.html`](src/web/index.html), in the `criterios` object.
 
-## 🧰 Tecnologias
+## 🧰 Technologies
 
-**Implementadas**
+**Implemented**
 
-| Tecnologia | Aplicação no projeto |
+| Technology | Use in the project |
 |---|---|
-| Python | Simulador, consumidor, validação, pipeline e API. |
-| MQTT (`paho-mqtt`) | Publicação e assinatura das leituras dos sensores. |
-| Eclipse Mosquitto | Broker MQTT local, executado em Docker. |
-| Docker Compose | Inicialização do broker com um único comando. |
-| JSONL | Histórico bruto das leituras válidas. |
-| DuckDB | Consultas SQL, exportação Parquet e cálculo de indicadores. |
-| Apache Parquet | Cópia analítica por colunas (compressão snappy). |
-| FastAPI + Uvicorn | API local de leitura dos indicadores. |
-| HTML + JavaScript | Dashboard web servido pela própria API. |
-| unittest | Testes das regras de validação. |
+| Python | Simulator, consumer, validation, pipeline and API. |
+| MQTT (`paho-mqtt`) | Publishing and subscribing to sensor readings. |
+| Eclipse Mosquitto | Local MQTT broker, running on Docker. |
+| Docker Compose | Starting the broker with a single command. |
+| JSONL | Raw history of valid readings. |
+| DuckDB | SQL queries, Parquet export and indicator computation. |
+| Apache Parquet | Columnar analytical copy (snappy compression). |
+| FastAPI + Uvicorn | Local API for reading the indicators. |
+| HTML + JavaScript | Web dashboard served by the API itself. |
+| unittest | Tests for the validation rules. |
 
-**Planejadas** (citadas nos objetivos, ainda não implementadas)
+**Planned** (listed in the goals, not yet implemented)
 
-| Tecnologia | Uso previsto |
+| Technology | Intended use |
 |---|---|
-| Apache Kafka | Streaming de eventos |
-| MongoDB | Banco NoSQL |
-| PostgreSQL + PostGIS | Banco SQL e dados geoespaciais |
-| Apache Spark | Processamento de dados |
-| Apache Airflow | Orquestração de pipelines |
+| Apache Kafka | Event streaming |
+| MongoDB | NoSQL database |
+| PostgreSQL + PostGIS | SQL database and geospatial data |
+| Apache Spark | Data processing |
+| Apache Airflow | Pipeline orchestration |
 | Google AI Studio | Dashboard |
 
-## 📁 Estrutura do Repositório
+## 📁 Repository Structure
 
 ```text
 SmartCityDataPlatform/
 ├── simulators/
-│   └── sensor_urbano.py         # simulador dos três sensores (publica via MQTT)
+│   └── sensor_urbano.py         # simulator for the three sensors (publishes via MQTT)
 ├── src/
-│   ├── mqtt_consumer.py         # consumidor MQTT: valida e grava o JSONL
-│   ├── validacao_dados.py       # regras de integridade das leituras
-│   ├── exportar_parquet.py      # JSONL → Parquet, com conferência dos registros
-│   ├── indicadores_por_minuto.py  # agrupamento por sensor e minuto UTC
-│   ├── pipeline.py              # executa as etapas uma vez ou em ciclos
-│   ├── api.py                   # API FastAPI e rota do dashboard
-│   ├── consultar_sql.py         # consultas SQL sobre o JSONL
-│   ├── analisar_dados.py        # médias do histórico
-│   ├── main.py                  # verificação do ambiente
-│   └── web/index.html           # dashboard local (critérios de cores)
+│   ├── mqtt_consumer.py         # MQTT consumer: validates and writes the JSONL
+│   ├── validacao_dados.py       # reading integrity rules
+│   ├── exportar_parquet.py      # JSONL → Parquet, with record checks
+│   ├── indicadores_por_minuto.py  # grouping by sensor and UTC minute
+│   ├── pipeline.py              # runs the stages once or in cycles
+│   ├── api.py                   # FastAPI API and dashboard route
+│   ├── consultar_sql.py         # SQL queries over the JSONL
+│   ├── analisar_dados.py        # history averages
+│   ├── main.py                  # environment check
+│   └── web/index.html           # local dashboard (color criteria)
 ├── tests/
-│   └── test_validacao_dados.py  # testes da validação e do consumidor
-├── docker/mosquitto/config/     # configuração do broker
-├── data/                        # raw/ e processed/ — gerados localmente, NÃO versionados
-├── docker-compose.yml           # serviço Mosquitto
+│   └── test_validacao_dados.py  # validation and consumer tests
+├── docker/mosquitto/config/     # broker configuration
+├── data/                        # raw/ and processed/, generated locally and NOT versioned
+├── docker-compose.yml           # Mosquitto service
 ├── requirements.txt             # paho-mqtt, duckdb, fastapi, uvicorn
-├── .env.example                 # modelo de variáveis locais
-└── README.md
+├── .env.example                 # template for local variables
+├── README.md                    # this page (English)
+└── README.pt-BR.md              # this page (Portuguese)
 ```
 
-## 🧭 Roteiro
+## 🧭 Roadmap
 
 ```mermaid
 timeline
-    title Etapas do projeto
-    section Implementado
-        Simulação : Três sensores urbanos
-                  : Broker MQTT local
-        Coleta : Histórico JSONL
-               : Validação das leituras
-        Análise : Consultas SQL com DuckDB
-                : Exportação Parquet validada
-                : Indicadores por minuto
-        Consumo : Pipeline manual e periódico
-                : API FastAPI
-                : Dashboard local
-    section Próximas etapas
-        Integração : Google AI Studio
-                   : Evolução da integração e orquestração
+    title Project stages
+    section Implemented
+        Simulation : Three urban sensors
+                   : Local MQTT broker
+        Collection : JSONL history
+                   : Reading validation
+        Analysis : SQL queries with DuckDB
+                 : Validated Parquet export
+                 : Per-minute indicators
+        Consumption : Manual and periodic pipeline
+                    : FastAPI API
+                    : Local dashboard
+    section Next steps
+        Integration : Google AI Studio
+                    : Evolution of integration and orchestration
 ```
 
-- [x] Simulação de três sensores
-- [x] MQTT local (Mosquitto em Docker)
-- [x] Histórico JSONL com validação das leituras
-- [x] Consultas SQL com DuckDB
-- [x] Exportação Parquet validada
-- [x] Indicadores por minuto
-- [x] Pipeline manual (execução única e periódica)
-- [x] API FastAPI
-- [x] Dashboard local integrado
-- [ ] Integração com Google AI Studio
-- [ ] Evolução da integração e orquestração de dados (Kafka, bancos SQL e NoSQL, Spark, Airflow)
+- [x] Simulation of three sensors
+- [x] Local MQTT (Mosquitto on Docker)
+- [x] JSONL history with reading validation
+- [x] SQL queries with DuckDB
+- [x] Validated Parquet export
+- [x] Per-minute indicators
+- [x] Manual pipeline (single and periodic runs)
+- [x] FastAPI API
+- [x] Integrated local dashboard
+- [ ] Integration with Google AI Studio
+- [ ] Evolution of data integration and orchestration (Kafka, SQL and NoSQL databases, Spark, Airflow)
 
 ---
 
 <p align="center">
-  <b>Projeto de engenharia de dados aplicado a cidades inteligentes, cobrindo simulação, ingestão,
-  validação, armazenamento analítico e visualização — tudo em ambiente local.</b>
+  <b>Data engineering project applied to smart cities, covering simulation, ingestion, validation, analytical
+  storage and visualization, all in a local environment.</b>
+</p>
+
+<p align="center">
+  🌐 <a href="README.pt-BR.md">Ler esta página em português</a>
 </p>

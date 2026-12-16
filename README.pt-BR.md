@@ -8,7 +8,12 @@
 
 ---
 
-# Smart City Data Platform
+<img width="100%" src="docs/img/pd_pt_hero.svg" alt="Smart City Data Platform"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Tr%C3%AAs+sensores+simulados+publicando+leituras%3BValida%C3%A7%C3%A3o+antes+de+gravar+qualquer+dado%3BC%C3%B3pia+anal%C3%ADtica+em+Parquet%3BAPI+e+dashboard%2C+tudo+rodando+local" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -50,6 +55,8 @@
 </p>
 
 ---
+
+<img width="100%" src="docs/img/pd_pt_sec_1.svg" alt=""/>
 
 ## 📌 Visão Geral
 
@@ -107,124 +114,41 @@ Cada mensagem publicada no tópico `smartcity/sensores/urbanos` (QoS 1) é um JS
 | Automatizar pipelines com Apache Airflow | 🕒 Planejado |
 | Desenvolver um dashboard com Google AI Studio | 🕒 Planejado (há um dashboard web local já funcionando) |
 
+<img width="100%" src="docs/img/pd_pt_sec_2.svg" alt=""/>
+
 ## 🧠 Mapa do projeto
 
-```mermaid
-mindmap
-  root((Smart City Data Platform))
-    Simulação
-      Três sensores urbanos
-      Clima e umidade
-      Qualidade do ar
-      Velocidade e fluxo
-    Ingestão
-      MQTT
-      Mosquitto em Docker
-      Consumidor Python
-    Qualidade
-      Validação de integridade
-      Horário normalizado em UTC
-      Leituras recusadas
-      Testes unittest
-    Armazenamento
-      Histórico JSONL
-      Cópia analítica Parquet
-    Processamento
-      DuckDB em memória
-      Indicadores por minuto
-      Pipeline único ou periódico
-    Consumo
-      API FastAPI
-      Dashboard web
-      Atualidade dos dados
-    Próximas etapas
-      Google AI Studio
-      Integração e orquestração
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_1.svg" alt="Diagrama 1"/>
+</p>
+
+<img width="100%" src="docs/img/pd_pt_sec_3.svg" alt=""/>
 
 ## 🔄 Fluxo de dados
 
-```mermaid
-flowchart LR
-    subgraph FONTE["Fonte"]
-        S["Simulador<br/>sensor_urbano.py"]
-    end
-    subgraph INGESTAO["Ingestão"]
-        B["Broker MQTT<br/>Mosquitto em Docker"]
-        C["Consumidor<br/>mqtt_consumer.py"]
-        V{"Validação<br/>validacao_dados.py"}
-    end
-    subgraph ARMAZEM["Armazenamento"]
-        J[("Histórico JSONL<br/>data/raw")]
-        P[("Parquet<br/>data/processed")]
-    end
-    subgraph PROC["Processamento"]
-        E["Exportação validada<br/>exportar_parquet.py"]
-        I["Indicadores por minuto<br/>DuckDB"]
-    end
-    subgraph CONSUMO["Consumo"]
-        A["API FastAPI<br/>api.py"]
-        D["Dashboard<br/>/dashboard"]
-    end
-
-    S -->|"JSON, QoS 1"| B --> C --> V
-    V -->|"válida"| J
-    V -->|"inválida"| X["RECUSADA<br/>não gravada"]
-    J --> E --> P --> I
-    P --> A --> D
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_2.svg" alt="Diagrama 2"/>
+</p>
 
 <details>
 <summary><b>🔁 Sequência: do sensor ao arquivo</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant S as Simulador
-    participant M as Mosquitto
-    participant C as Consumidor
-    participant V as Validação
-    participant J as Histórico JSONL
-
-    loop A cada 3 segundos
-        S->>M: publica uma leitura de cada sensor
-    end
-    M->>C: entrega a mensagem do tópico
-    C->>V: validar_leitura
-    alt Leitura válida
-        V-->>C: cópia com horário em UTC
-        C->>J: acrescenta uma linha JSON
-    else Leitura inválida
-        V-->>C: erro de validação
-        C->>C: exibe RECUSADA e segue recebendo
-    end
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_3.svg" alt="Diagrama 3"/>
+</p>
 
 </details>
 
 <details>
 <summary><b>🔁 Sequência: do Parquet ao dashboard</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant U as Usuário
-    participant D as Dashboard
-    participant A as API FastAPI
-    participant K as DuckDB
-    participant P as Parquet
-
-    U->>D: Atualizar consulta
-    D->>A: GET /indicadores e GET /atualizacao
-    A->>K: abre banco em memória
-    K->>P: lê a última exportação
-    P-->>K: leituras
-    K-->>A: indicadores por sensor e minuto UTC
-    A-->>D: JSON
-    D-->>U: cartões, gráfico e tabela
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_4.svg" alt="Diagrama 4"/>
+</p>
 
 </details>
+
+<img width="100%" src="docs/img/pd_pt_sec_4.svg" alt=""/>
 
 ## 🔒 Validação das leituras
 
@@ -249,19 +173,15 @@ Antes de salvar, o consumidor verifica cada mensagem. As regras ficam em
 > As regras de integridade **não são** as faixas de cores do dashboard: uma medição fora da faixa
 > "boa" pode ser perfeitamente válida e deve continuar sendo analisada.
 
+<img width="100%" src="docs/img/pd_pt_sec_5.svg" alt=""/>
+
 ## 📦 Pipeline analítico
 
 A partir das leituras salvas em `data/raw/leituras_urbanas.jsonl`:
 
-```mermaid
-flowchart TD
-    A[("data/raw/leituras_urbanas.jsonl")] --> B["Etapa 1<br/>Atualizar e validar o Parquet"]
-    B --> C{"Contagem e conteúdo<br/>idênticos à origem?"}
-    C -->|"sim"| D[("data/processed/leituras_urbanas.parquet")]
-    C -->|"não"| F["Falha: pipeline para"]
-    D --> E["Etapa 2<br/>Indicadores por sensor e minuto UTC"]
-    E --> G["Indicadores exibidos no terminal"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_5.svg" alt="Diagrama 5"/>
+</p>
 
 - Cada execução atualiza a **cópia Parquet completa**; o JSONL original é preservado.
 - Se uma etapa falhar, o fluxo para.
@@ -288,6 +208,8 @@ mínimo aceito é de 3 segundos). Em caso de erro, interrompe e exibe a falha.
 
 </details>
 
+<img width="100%" src="docs/img/pd_pt_sec_6.svg" alt=""/>
+
 ## 🌐 API local
 
 API REST em **FastAPI**, com documentação interativa gerada automaticamente.
@@ -303,6 +225,8 @@ API REST em **FastAPI**, com documentação interativa gerada automaticamente.
 - Horários em **UTC**.
 - As consultas leem a **última exportação Parquet**.
 - Sem o arquivo Parquet, a API responde `503`.
+
+<img width="100%" src="docs/img/pd_pt_sec_7.svg" alt=""/>
 
 ## 📊 Dashboard local
 
@@ -364,6 +288,8 @@ dos cartões detalha os intervalos. Sem dados, os cartões permanecem neutros.
 > Na velocidade, representam apenas fluidez simulada. Os critérios ficam em
 > [`src/web/index.html`](src/web/index.html), no objeto `criterios`.
 
+<img width="100%" src="docs/img/pd_pt_sec_8.svg" alt=""/>
+
 ## 🧰 Tecnologias
 
 **Implementadas**
@@ -392,6 +318,8 @@ dos cartões detalha os intervalos. Sem dados, os cartões permanecem neutros.
 | Apache Airflow | Orquestração de pipelines |
 | Google AI Studio | Dashboard |
 
+<img width="100%" src="docs/img/pd_pt_sec_9.svg" alt=""/>
+
 ## 📁 Estrutura do Repositório
 
 ```text
@@ -419,26 +347,13 @@ SmartCityDataPlatform/
 └── README.md
 ```
 
+<img width="100%" src="docs/img/pd_pt_sec_10.svg" alt=""/>
+
 ## 🧭 Roteiro
 
-```mermaid
-timeline
-    title Etapas do projeto
-    section Implementado
-        Simulação : Três sensores urbanos
-                  : Broker MQTT local
-        Coleta : Histórico JSONL
-               : Validação das leituras
-        Análise : Consultas SQL com DuckDB
-                : Exportação Parquet validada
-                : Indicadores por minuto
-        Consumo : Pipeline manual e periódico
-                : API FastAPI
-                : Dashboard local
-    section Próximas etapas
-        Integração : Google AI Studio
-                   : Evolução da integração e orquestração
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_6.svg" alt="Diagrama 6"/>
+</p>
 
 - [x] Simulação de três sensores
 - [x] MQTT local (Mosquitto em Docker)
@@ -461,4 +376,8 @@ timeline
 
 <p align="center">
   🌐 <a href="README.md">Read this page in English</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/pd_rodape.svg" alt=""/>
 </p>

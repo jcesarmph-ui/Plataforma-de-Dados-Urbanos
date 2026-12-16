@@ -8,7 +8,12 @@
 
 ---
 
-# Smart City Data Platform
+<img width="100%" src="docs/img/pd_en_hero.svg" alt="Smart City Data Platform"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Three+simulated+sensors+publishing+readings%3BValidation+before+anything+is+stored%3BAnalytical+copy+in+Parquet%3BAPI+and+dashboard%2C+all+running+locally" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -49,6 +54,8 @@
 </p>
 
 ---
+
+<img width="100%" src="docs/img/pd_en_sec_1.svg" alt=""/>
 
 ## 📌 Overview
 
@@ -106,124 +113,41 @@ Each message published to the `smartcity/sensores/urbanos` topic (QoS 1) is a JS
 | Automate pipelines with Apache Airflow | 🕒 Planned |
 | Build a dashboard with Google AI Studio | 🕒 Planned (a local web dashboard already works) |
 
+<img width="100%" src="docs/img/pd_en_sec_2.svg" alt=""/>
+
 ## 🧠 Project map
 
-```mermaid
-mindmap
-  root((Smart City Data Platform))
-    Simulation
-      Three urban sensors
-      Weather and humidity
-      Air quality
-      Speed and flow
-    Ingestion
-      MQTT
-      Mosquitto on Docker
-      Python consumer
-    Quality
-      Integrity validation
-      Time normalized to UTC
-      Rejected readings
-      unittest tests
-    Storage
-      JSONL history
-      Parquet analytical copy
-    Processing
-      In-memory DuckDB
-      Per-minute indicators
-      Single or periodic pipeline
-    Consumption
-      FastAPI API
-      Web dashboard
-      Data freshness
-    Next steps
-      Google AI Studio
-      Integration and orchestration
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagram 1"/>
+</p>
+
+<img width="100%" src="docs/img/pd_en_sec_3.svg" alt=""/>
 
 ## 🔄 Data flow
 
-```mermaid
-flowchart LR
-    subgraph FONTE["Source"]
-        S["Simulator<br/>sensor_urbano.py"]
-    end
-    subgraph INGESTAO["Ingestion"]
-        B["MQTT broker<br/>Mosquitto on Docker"]
-        C["Consumer<br/>mqtt_consumer.py"]
-        V{"Validation<br/>validacao_dados.py"}
-    end
-    subgraph ARMAZEM["Storage"]
-        J[("JSONL history<br/>data/raw")]
-        P[("Parquet<br/>data/processed")]
-    end
-    subgraph PROC["Processing"]
-        E["Validated export<br/>exportar_parquet.py"]
-        I["Per-minute indicators<br/>DuckDB"]
-    end
-    subgraph CONSUMO["Consumption"]
-        A["FastAPI API<br/>api.py"]
-        D["Dashboard<br/>/dashboard"]
-    end
-
-    S -->|"JSON, QoS 1"| B --> C --> V
-    V -->|"valid"| J
-    V -->|"invalid"| X["REJECTED<br/>not stored"]
-    J --> E --> P --> I
-    P --> A --> D
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagram 2"/>
+</p>
 
 <details>
 <summary><b>🔁 Sequence: from sensor to file</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant S as Simulator
-    participant M as Mosquitto
-    participant C as Consumer
-    participant V as Validation
-    participant J as JSONL history
-
-    loop Every 3 seconds
-        S->>M: publishes one reading per sensor
-    end
-    M->>C: delivers the topic message
-    C->>V: validar_leitura
-    alt Valid reading
-        V-->>C: copy with time in UTC
-        C->>J: appends one JSON line
-    else Invalid reading
-        V-->>C: validation error
-        C->>C: shows REJECTED and keeps receiving
-    end
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagram 3"/>
+</p>
 
 </details>
 
 <details>
 <summary><b>🔁 Sequence: from Parquet to dashboard</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant U as User
-    participant D as Dashboard
-    participant A as FastAPI API
-    participant K as DuckDB
-    participant P as Parquet
-
-    U->>D: Refresh query
-    D->>A: GET /indicadores and GET /atualizacao
-    A->>K: opens in-memory database
-    K->>P: reads the latest export
-    P-->>K: readings
-    K-->>A: indicators per sensor and UTC minute
-    A-->>D: JSON
-    D-->>U: cards, chart and table
-```
+<p align="center">
+  <img src="docs/img/mm_README_4.svg" alt="Diagram 4"/>
+</p>
 
 </details>
+
+<img width="100%" src="docs/img/pd_en_sec_4.svg" alt=""/>
 
 ## 🔒 Reading validation
 
@@ -248,19 +172,15 @@ Before saving, the consumer checks every message. The rules live in
 > The integrity rules **are not** the dashboard's color ranges: a measurement outside the "good" range can be
 > perfectly valid and should still be analyzed.
 
+<img width="100%" src="docs/img/pd_en_sec_5.svg" alt=""/>
+
 ## 📦 Analytics pipeline
 
 Starting from the readings saved in `data/raw/leituras_urbanas.jsonl`:
 
-```mermaid
-flowchart TD
-    A[("data/raw/leituras_urbanas.jsonl")] --> B["Stage 1<br/>Update and validate the Parquet"]
-    B --> C{"Count and content<br/>identical to the source?"}
-    C -->|"yes"| D[("data/processed/leituras_urbanas.parquet")]
-    C -->|"no"| F["Failure: pipeline stops"]
-    D --> E["Stage 2<br/>Indicators per sensor and UTC minute"]
-    E --> G["Indicators shown in the terminal"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_5.svg" alt="Diagram 5"/>
+</p>
 
 - Each run updates the **full Parquet copy**; the original JSONL is preserved.
 - If a stage fails, the flow stops.
@@ -286,6 +206,8 @@ overlapping cycles** (the minimum accepted interval is 3 seconds). On error, it 
 
 </details>
 
+<img width="100%" src="docs/img/pd_en_sec_6.svg" alt=""/>
+
 ## 🌐 Local API
 
 REST API built with **FastAPI**, with automatically generated interactive documentation.
@@ -301,6 +223,8 @@ REST API built with **FastAPI**, with automatically generated interactive docume
 - Times in **UTC**.
 - Queries read the **latest Parquet export**.
 - Without the Parquet file, the API responds `503`.
+
+<img width="100%" src="docs/img/pd_en_sec_7.svg" alt=""/>
 
 ## 📊 Local dashboard
 
@@ -363,6 +287,8 @@ details the ranges. Without data, the cards stay neutral.
 > For speed, they represent only simulated traffic flow. The criteria are in
 > [`src/web/index.html`](src/web/index.html), in the `criterios` object.
 
+<img width="100%" src="docs/img/pd_en_sec_8.svg" alt=""/>
+
 ## 🧰 Technologies
 
 **Implemented**
@@ -390,6 +316,8 @@ details the ranges. Without data, the cards stay neutral.
 | Apache Spark | Data processing |
 | Apache Airflow | Pipeline orchestration |
 | Google AI Studio | Dashboard |
+
+<img width="100%" src="docs/img/pd_en_sec_9.svg" alt=""/>
 
 ## 📁 Repository Structure
 
@@ -419,26 +347,13 @@ SmartCityDataPlatform/
 └── README.pt-BR.md              # this page (Portuguese)
 ```
 
+<img width="100%" src="docs/img/pd_en_sec_10.svg" alt=""/>
+
 ## 🧭 Roadmap
 
-```mermaid
-timeline
-    title Project stages
-    section Implemented
-        Simulation : Three urban sensors
-                   : Local MQTT broker
-        Collection : JSONL history
-                   : Reading validation
-        Analysis : SQL queries with DuckDB
-                 : Validated Parquet export
-                 : Per-minute indicators
-        Consumption : Manual and periodic pipeline
-                    : FastAPI API
-                    : Local dashboard
-    section Next steps
-        Integration : Google AI Studio
-                    : Evolution of integration and orchestration
-```
+<p align="center">
+  <img src="docs/img/mm_README_6.svg" alt="Diagram 6"/>
+</p>
 
 - [x] Simulation of three sensors
 - [x] Local MQTT (Mosquitto on Docker)
@@ -461,4 +376,8 @@ timeline
 
 <p align="center">
   🌐 <a href="README.pt-BR.md">Ler esta página em português</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/pd_rodape.svg" alt=""/>
 </p>
